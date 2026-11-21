@@ -36,12 +36,24 @@ app = FastAPI(
     "restaurantes, lugares turísticos, circuitos, eventos y reservas.",
 )
 
-# El frontend vive en otro dominio (Vercel): se permiten todos los orígenes.
-# allow_credentials debe ser False cuando allow_origins es "*" (regla de CORS).
+# CORS configurable por variable de entorno ALLOWED_ORIGINS (separada por comas).
+# Por defecto permite Vite en desarrollo local; en Render basta agregar la URL de Vercel.
+_DEFAULT_ALLOWED_ORIGINS = "http://localhost:5173,http://127.0.0.1:5173"
+
+
+def _parse_allowed_origins() -> list[str]:
+    raw = os.getenv("ALLOWED_ORIGINS", "").strip() or _DEFAULT_ALLOWED_ORIGINS
+    origins = [origin.strip().rstrip("/") for origin in raw.split(",") if origin.strip()]
+    return origins or ["http://localhost:5173"]
+
+
+_allowed_origins = _parse_allowed_origins()
+_allow_wildcard = "*" in _allowed_origins
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=False,
+    allow_origins=["*"] if _allow_wildcard else _allowed_origins,
+    allow_credentials=not _allow_wildcard,
     allow_methods=["*"],
     allow_headers=["*"],
 )

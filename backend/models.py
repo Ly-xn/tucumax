@@ -48,10 +48,10 @@ def _tabla_intermedia(name: str, left: tuple[str, str], right: tuple[str, str]) 
 # Tablas intermedias N:M
 # ---------------------------------------------------------------------------
 alojamiento_posee = _tabla_intermedia(
-    "alojamiento_posee", ("ALOJAMIENTO", "id_alojamiento"), ("SERVICIO", "id_servicio")
+    "ALOJAMIENTO_POSEE", ("ALOJAMIENTO", "id_alojamiento"), ("SERVICIO", "id_servicio")
 )
 habitacion_incluye = _tabla_intermedia(
-    "habitacion_incluye", ("HABITACION", "id_habitacion"), ("SERVICIO", "id_servicio")
+    "HABITACION_INCLUYE", ("HABITACION", "id_habitacion"), ("SERVICIO", "id_servicio")
 )
 resto_incluye = _tabla_intermedia(
     "RESTO_INCLUYE", ("RESTAURANTE", "id_resto"), ("CARACTERISTICA_RESTO", "id_caract")

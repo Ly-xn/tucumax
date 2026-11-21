@@ -30,14 +30,18 @@ Abrí http://localhost:8000/docs para probar todos los endpoints.
 
 Requiere Python 3.10 o superior (Ubuntu 22.04 / 24.04 vienen bien).
 
-## Deploy en la nube (Render, Railway, Fly, VPS…)
+## Deploy en la nube (Render + Aiven MySQL + Vercel)
 
-- **Build:** `pip install -r requirements.txt`
-- **Start:** `uvicorn main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips="*"`
-- **Variable de entorno:** `DATABASE_URL` (la única necesaria).
+- **Root Directory:** `backend`
+- **Build Command:** `pip install -r requirements.txt`
+- **Start Command:** `uvicorn main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips="*"`
+- **Variables de entorno en Render:**
+  - `DATABASE_URL` (Service URI de Aiven) **o** `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` (en Aiven suele ser `defaultdb`).
+  - `DB_SSL=true` (y opcionalmente `DB_SSL_CA=/etc/secrets/ca.pem` si cargás el certificado de Aiven como Secret File).
+  - `ALLOWED_ORIGINS=http://localhost:5173,https://tu-app.vercel.app`
 - **Healthcheck:** `GET /health` (verifica también la conexión con la BD).
 
-`--proxy-headers` evita redirecciones a `http://` detrás del HTTPS del proveedor,
+`--proxy-headers` evita redirecciones a `http://` detrás del HTTPS de Render,
 que el navegador bloquearía desde el frontend en Vercel.
 
 ## Endpoints principales

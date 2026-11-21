@@ -29,9 +29,9 @@ La aplicación consume la API REST de FastAPI (`backend/main.py`).
 * **Variable de Entorno Centralizada:**
   * En `.env`:
     ```env
-    VITE_API_BASE_URL=http://127.0.0.1:8001
+    VITE_API_URL=http://127.0.0.1:8001
     ```
-  * En producción (Vercel), solo debés configurar la variable `VITE_API_BASE_URL` apuntando al dominio de tu backend desplegado.
+  * En producción (Vercel), solo debés configurar la variable `VITE_API_URL` apuntando al dominio de tu backend desplegado (cualquier `/` final se limpia automáticamente).
 
 ---
 
