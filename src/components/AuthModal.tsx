@@ -120,12 +120,12 @@ export const AuthModal: React.FC = () => {
         style={{ boxShadow: '0 8px 32px rgba(0,0,0,0.25)' }}
       >
         {/* Header with clean rounded pill switcher and well-aligned close button */}
-        <div className="flex items-center justify-between px-7 py-5 border-b border-[#ebebeb] bg-white">
-          <div className="flex gap-2 p-1 bg-[#f7f7f7] rounded-full border border-[#ebebeb]">
+        <div className="flex items-center justify-between gap-2 px-[18px] py-[16px] sm:px-7 sm:py-5 border-b border-[#ebebeb] bg-white">
+          <div className="flex gap-1.5 sm:gap-2 p-1 bg-[#f7f7f7] rounded-full border border-[#ebebeb]">
             <button
               type="button"
               onClick={() => setActiveTab('login')}
-              className={`px-4 py-1.5 text-xs font-semibold rounded-full transition-all flex items-center gap-1.5 cursor-pointer ${
+              className={`px-3 sm:px-[16px] py-2 sm:py-1.5 text-xs font-semibold rounded-full transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
                 activeTab === 'login'
                   ? 'bg-white text-[#222222] shadow-xs'
                   : 'text-[#6a6a6a] hover:text-[#222222]'
@@ -137,7 +137,7 @@ export const AuthModal: React.FC = () => {
             <button
               type="button"
               onClick={() => setActiveTab('register')}
-              className={`px-4 py-1.5 text-xs font-semibold rounded-full transition-all flex items-center gap-1.5 cursor-pointer ${
+              className={`px-3 sm:px-[16px] py-2 sm:py-1.5 text-xs font-semibold rounded-full transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
                 activeTab === 'register'
                   ? 'bg-white text-[#222222] shadow-xs'
                   : 'text-[#6a6a6a] hover:text-[#222222]'
@@ -148,19 +148,19 @@ export const AuthModal: React.FC = () => {
             </button>
           </div>
 
-          {/* Visible Circular Close Button (w-9 h-9, 20px X icon, #222222, hover:bg-gray-100) */}
+          {/* Visible Circular Close Button */}
           <button
             type="button"
             onClick={closeAuthModal}
             aria-label="Cerrar modal"
-            className="w-9 h-9 rounded-full flex items-center justify-center text-[#222222] hover:bg-gray-100 transition-colors cursor-pointer shrink-0"
+            className="w-[44px] h-[44px] sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-[#222222] hover:bg-gray-100 transition-colors cursor-pointer shrink-0"
           >
             <X className="w-5 h-5 text-[#222222]" />
           </button>
         </div>
 
-        {/* Modal Body with generous p-7 and consistent space-y-5 */}
-        <div className="p-7 overflow-y-auto">
+        {/* Modal Body with generous padding and consistent spacing */}
+        <div className="p-[20px] sm:p-7 overflow-y-auto">
           {activeTab === 'login' ? (
             <form onSubmit={handleLogin} className="space-y-5">
               {/* Title & Subtitle */}
@@ -258,7 +258,7 @@ export const AuthModal: React.FC = () => {
               <button
                 type="submit"
                 disabled={loginLoading}
-                className="w-full py-3.5 bg-[#ff385c] hover:bg-[#e00b41] text-white font-semibold text-sm rounded-xl transition-all shadow-sm disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2 active:scale-98"
+                className="w-full min-h-[48px] py-3.5 bg-[#ff385c] hover:bg-[#e00b41] text-white font-semibold text-sm rounded-xl transition-all shadow-sm disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2 active:scale-98"
               >
                 {loginLoading ? (
                   <>
@@ -303,7 +303,7 @@ export const AuthModal: React.FC = () => {
 
               {/* Form Fields */}
               <div className="space-y-4">
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="block text-xs font-semibold text-[#222222] mb-2">
                       Nombre *
@@ -378,7 +378,7 @@ export const AuthModal: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="block text-xs font-semibold text-[#222222] mb-2 flex items-center gap-1.5">
                       <Calendar className="w-3.5 h-3.5 text-[#6a6a6a]" /> Fecha Nac. *
@@ -468,7 +468,7 @@ export const AuthModal: React.FC = () => {
               <button
                 type="submit"
                 disabled={registerLoading}
-                className="w-full py-3.5 bg-[#ff385c] hover:bg-[#e00b41] text-white font-semibold text-sm rounded-xl transition-all shadow-sm disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2 active:scale-98"
+                className="w-full min-h-[48px] py-3.5 bg-[#ff385c] hover:bg-[#e00b41] text-white font-semibold text-sm rounded-xl transition-all shadow-sm disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2 active:scale-98"
               >
                 {registerLoading ? (
                   <>

@@ -22,7 +22,7 @@ export const Footer: React.FC<FooterProps> = ({ onSelectDestination }) => {
   };
 
   return (
-    <footer className="bg-[#f7f7f7] border-t border-[#ebebeb] mt-20 pt-12 pb-8 px-6 sm:px-12 text-[#222222]">
+    <footer className="bg-[#f7f7f7] border-t border-[#ebebeb] mt-16 sm:mt-20 pt-10 sm:pt-12 pb-8 px-[20px] sm:px-[40px] text-[#222222]">
       <div className="max-w-7xl mx-auto">
         {/* 3-Column Grid as in DESIGN.md */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pb-12 border-b border-[#ebebeb]">

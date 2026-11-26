@@ -175,17 +175,17 @@ export const CircuitDetailModal: React.FC<CircuitDetailModalProps> = ({
         style={{ boxShadow: '0 8px 32px rgba(0,0,0,0.25)' }}
       >
         {/* Top Sticky Bar */}
-        <div className="flex items-center justify-between px-7 py-5 border-b border-[#ebebeb] bg-white sticky top-0 z-20">
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#ff385c] bg-red-50 px-3 py-1 rounded-full flex items-center gap-1.5">
+        <div className="flex items-center justify-between px-[18px] py-[14px] sm:px-7 sm:py-5 border-b border-[#ebebeb] bg-white sticky top-0 z-20">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#ff385c] bg-red-50 px-3 py-1 rounded-full flex items-center gap-1.5 shrink-0">
               <Compass className="w-3.5 h-3.5" /> Circuito Turístico Guiado
             </span>
-            <span className="text-xs text-[#6a6a6a]">Tucumán</span>
+            <span className="text-xs text-[#6a6a6a] truncate hidden sm:inline">Tucumán</span>
           </div>
 
           <button
             onClick={onClose}
-            className="w-9 h-9 rounded-full flex items-center justify-center text-[#222222] hover:bg-gray-100 transition-colors cursor-pointer shrink-0"
+            className="w-[44px] h-[44px] sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-[#222222] hover:bg-gray-100 transition-colors cursor-pointer shrink-0"
             aria-label="Cerrar modal"
           >
             <X className="w-5 h-5" />
@@ -193,17 +193,17 @@ export const CircuitDetailModal: React.FC<CircuitDetailModalProps> = ({
         </div>
 
         {/* Content */}
-        <div className="overflow-y-auto p-6 space-y-6">
+        <div className="overflow-y-auto p-[16px] sm:p-6 space-y-6">
           {/* Header Title */}
           <div>
-            <h1 className="text-[24px] sm:text-[28px] font-bold text-[#222222] leading-tight">
+            <h1 className="text-[22px] sm:text-[28px] font-bold text-[#222222] leading-tight">
               {circuito.nombre}
             </h1>
             <p className="text-[14px] text-[#6a6a6a] mt-1">{circuito.descripcion}</p>
           </div>
 
           {/* Hero Banner */}
-          <div className="w-full h-[260px] sm:h-[340px] rounded-2xl overflow-hidden bg-[#ebebeb] relative">
+          <div className="w-full h-[210px] sm:h-[320px] rounded-2xl overflow-hidden bg-[#ebebeb] relative">
             <img
               src={mainImage}
               alt={circuito.nombre}
@@ -284,7 +284,7 @@ export const CircuitDetailModal: React.FC<CircuitDetailModalProps> = ({
             {/* Right 1 Col: Booking Card */}
             <div className="lg:col-span-1">
               <div
-                className="bg-white rounded-2xl border border-[#ebebeb] p-6 sticky top-20"
+                className="bg-white rounded-2xl border border-[#ebebeb] p-5 sm:p-6 lg:sticky lg:top-6"
                 style={{
                   boxShadow:
                     '0 6px 16px rgba(0,0,0,0.08), 0 0 0 1px rgba(0,0,0,0.04)',
@@ -343,15 +343,15 @@ export const CircuitDetailModal: React.FC<CircuitDetailModalProps> = ({
                       <button
                         type="button"
                         onClick={() => setCantPersonas(Math.max(1, cantPersonas - 1))}
-                        className="w-7 h-7 rounded-full border border-[#ebebeb] flex items-center justify-center text-xs font-bold hover:border-[#222222]"
+                        className="w-[36px] h-[36px] sm:w-8 sm:h-8 rounded-full border border-[#dddddd] flex items-center justify-center text-sm font-bold hover:border-[#222222] cursor-pointer"
                       >
                         -
                       </button>
-                      <span className="text-xs font-semibold w-4 text-center">{cantPersonas}</span>
+                      <span className="text-sm font-semibold min-w-[20px] text-center">{cantPersonas}</span>
                       <button
                         type="button"
                         onClick={() => setCantPersonas(cantPersonas + 1)}
-                        className="w-7 h-7 rounded-full border border-[#ebebeb] flex items-center justify-center text-xs font-bold hover:border-[#222222]"
+                        className="w-[36px] h-[36px] sm:w-8 sm:h-8 rounded-full border border-[#dddddd] flex items-center justify-center text-sm font-bold hover:border-[#222222] cursor-pointer"
                       >
                         +
                       </button>
@@ -456,7 +456,7 @@ export const CircuitDetailModal: React.FC<CircuitDetailModalProps> = ({
                   type="button"
                   onClick={handleBooking}
                   disabled={isSubmitting}
-                  className="w-full py-3.5 bg-[#ff385c] hover:bg-[#e00b41] text-white font-semibold text-[15px] rounded-xl transition-all shadow-md disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2 active:scale-98"
+                  className="w-full min-h-[48px] py-3.5 bg-[#ff385c] hover:bg-[#e00b41] text-white font-semibold text-[15px] rounded-xl transition-all shadow-md disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2 active:scale-98"
                 >
                   {isSubmitting ? (
                     <>

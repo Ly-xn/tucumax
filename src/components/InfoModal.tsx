@@ -187,7 +187,7 @@ export const InfoModal: React.FC<InfoModalProps> = ({ topicKey, onClose }) => {
         style={{ boxShadow: '0 12px 40px rgba(0,0,0,0.22)' }}
       >
         {/* Top Header */}
-        <div className="flex items-center justify-between px-7 py-5 border-b border-[#ebebeb] bg-white sticky top-0 z-10">
+        <div className="flex items-center justify-between px-[20px] py-[16px] sm:px-7 sm:py-5 border-b border-[#ebebeb] bg-white sticky top-0 z-10">
           <div className="flex items-center gap-2 truncate">
             <span className="text-xs font-semibold uppercase tracking-wider text-[#ff385c] bg-red-50 px-3 py-1 rounded-full inline-flex items-center gap-1.5">
               {getIcon()}
@@ -197,7 +197,7 @@ export const InfoModal: React.FC<InfoModalProps> = ({ topicKey, onClose }) => {
 
           <button
             onClick={onClose}
-            className="w-9 h-9 rounded-full flex items-center justify-center text-[#222222] hover:bg-gray-100 transition-colors cursor-pointer shrink-0"
+            className="w-[44px] h-[44px] sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-[#222222] hover:bg-gray-100 transition-colors cursor-pointer shrink-0"
             aria-label="Cerrar modal"
           >
             <X className="w-5 h-5" />
@@ -205,7 +205,7 @@ export const InfoModal: React.FC<InfoModalProps> = ({ topicKey, onClose }) => {
         </div>
 
         {/* Scrollable Content Body */}
-        <div className="overflow-y-auto p-6 sm:p-7 space-y-4">
+        <div className="overflow-y-auto p-[20px] sm:p-7 space-y-4">
           <h2 className="text-[22px] sm:text-[24px] font-bold text-[#222222] leading-tight">
             {data.title}
           </h2>
@@ -226,11 +226,11 @@ export const InfoModal: React.FC<InfoModalProps> = ({ topicKey, onClose }) => {
         </div>
 
         {/* Footer with action */}
-        <div className="p-4 sm:p-5 border-t border-[#ebebeb] bg-white flex justify-end">
+        <div className="p-[16px] sm:p-5 border-t border-[#ebebeb] bg-white flex justify-end">
           <button
             type="button"
             onClick={onClose}
-            className="px-6 py-2.5 bg-[#222222] hover:bg-black text-white text-xs font-bold rounded-xl transition-all cursor-pointer shadow-sm hover:shadow-md active:scale-98"
+            className="w-full sm:w-auto min-h-[44px] px-6 py-2.5 bg-[#222222] hover:bg-black text-white text-xs font-bold rounded-xl transition-all cursor-pointer shadow-sm hover:shadow-md active:scale-98"
           >
             Entendido
           </button>

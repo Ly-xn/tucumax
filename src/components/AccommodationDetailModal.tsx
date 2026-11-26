@@ -249,9 +249,9 @@ export const AccommodationDetailModal: React.FC<AccommodationDetailModalProps> =
         style={{ boxShadow: '0 8px 32px rgba(0,0,0,0.25)' }}
       >
         {/* Top Sticky Bar with Close button */}
-        <div className="flex items-center justify-between px-7 py-5 border-b border-[#ebebeb] bg-white sticky top-0 z-20">
-          <div className="flex items-center gap-2 truncate">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#ff385c] bg-red-50 px-3 py-1 rounded-full">
+        <div className="flex items-center justify-between px-[18px] py-[14px] sm:px-7 sm:py-5 border-b border-[#ebebeb] bg-white sticky top-0 z-20">
+          <div className="flex items-center gap-2 min-w-0 truncate">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#ff385c] bg-red-50 px-3 py-1 rounded-full shrink-0">
               {alojamiento.tipo?.nombre_tipo || 'Alojamiento'}
             </span>
             <span className="text-xs text-[#6a6a6a] truncate">{alojamiento.categoria_estrella}</span>
@@ -259,7 +259,7 @@ export const AccommodationDetailModal: React.FC<AccommodationDetailModalProps> =
 
           <button
             onClick={onClose}
-            className="w-9 h-9 rounded-full flex items-center justify-center text-[#222222] hover:bg-gray-100 transition-colors cursor-pointer shrink-0"
+            className="w-[44px] h-[44px] sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-[#222222] hover:bg-gray-100 transition-colors cursor-pointer shrink-0"
             aria-label="Cerrar modal"
           >
             <X className="w-5 h-5" />
@@ -267,17 +267,17 @@ export const AccommodationDetailModal: React.FC<AccommodationDetailModalProps> =
         </div>
 
         {/* Modal Scrollable Content */}
-        <div className="overflow-y-auto p-6 space-y-6">
+        <div className="overflow-y-auto p-[16px] sm:p-6 space-y-6">
           {/* Title and Ratings Header */}
           <div>
-            <h1 className="text-[24px] sm:text-[28px] font-bold text-[#222222] leading-tight">
+            <h1 className="text-[22px] sm:text-[28px] font-bold text-[#222222] leading-tight">
               {alojamiento.nombre_alojamiento}
             </h1>
 
-            <div className="flex flex-wrap items-center gap-3 mt-1 text-[14px] text-[#222222]">
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 mt-1.5 text-[14px] text-[#222222]">
               {dynamicRating !== null && dynamicRating !== undefined && (
                 <div className="flex items-center gap-1 font-semibold">
-                  <Star className="w-4 h-4 fill-[#222222] text-[#222222]" />
+                  <Star className="w-[16px] h-[16px] fill-[#222222] text-[#222222]" />
                   <span>{dynamicRating.toFixed(1)}</span>
                   <span className="text-[#6a6a6a] font-normal">
                     ({dynamicCount} {dynamicCount === 1 ? 'reseña' : 'reseñas'})
@@ -286,14 +286,14 @@ export const AccommodationDetailModal: React.FC<AccommodationDetailModalProps> =
               )}
               <span className="text-[#c1c1c1]">•</span>
               <div className="flex items-center gap-1 text-[#6a6a6a]">
-                <MapPin className="w-4 h-4 text-[#ff385c]" />
+                <MapPin className="w-[16px] h-[16px] text-[#ff385c] shrink-0" />
                 <span>{alojamiento.direccion}</span>
               </div>
             </div>
           </div>
 
           {/* Photo Gallery (Airbnb Grid Style) */}
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-2 rounded-2xl overflow-hidden h-[300px] sm:h-[400px]">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-2 rounded-2xl overflow-hidden h-[220px] sm:h-[320px] md:h-[400px]">
             <div className="md:col-span-2 h-full">
               <img
                 src={mainImage}
@@ -328,9 +328,9 @@ export const AccommodationDetailModal: React.FC<AccommodationDetailModalProps> =
             {/* Left 2 Cols: Details & Rooms */}
             <div className="lg:col-span-2 space-y-6">
               {/* Check-in info card with generous padding */}
-              <div className="p-4 sm:p-5 rounded-2xl bg-[#f7f7f7] border border-[#ebebeb] flex items-center justify-between text-xs text-[#222222]">
+              <div className="p-[16px] sm:p-5 rounded-2xl bg-[#f7f7f7] border border-[#ebebeb] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#222222]">
                 <div className="flex items-center gap-2">
-                  <Clock className="w-4 h-4 text-[#ff385c]" />
+                  <Clock className="w-[16px] h-[16px] text-[#ff385c] shrink-0" />
                   <span>
                     <strong>Check-in:</strong> {alojamiento.check_in} hs •{' '}
                     <strong>Check-out:</strong> {alojamiento.check_out} hs
@@ -344,12 +344,12 @@ export const AccommodationDetailModal: React.FC<AccommodationDetailModalProps> =
                 <h3 className="text-[18px] font-bold text-[#222222] mb-3">
                   Lo que este lugar ofrece
                 </h3>
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
                   {alojamiento.servicios && alojamiento.servicios.length > 0 ? (
                     alojamiento.servicios.map((srv) => (
                       <div
                         key={srv.id_servicio}
-                        className="flex items-center gap-2.5 p-4 rounded-2xl border border-[#ebebeb] bg-white text-[13px] text-[#222222]"
+                        className="flex items-center gap-2.5 p-[14px] rounded-2xl border border-[#ebebeb] bg-white text-[13px] text-[#222222]"
                       >
                         <div className="text-[#ff385c]">{getServiceIcon(srv.nombre_servicio)}</div>
                         <span>{srv.nombre_servicio}</span>
@@ -459,7 +459,7 @@ export const AccommodationDetailModal: React.FC<AccommodationDetailModalProps> =
             {/* Right 1 Col: Airbnb Sticky Booking Card */}
             <div className="lg:col-span-1">
               <div
-                className="bg-white rounded-2xl border border-[#ebebeb] p-6 sticky top-20"
+                className="bg-white rounded-2xl border border-[#ebebeb] p-5 sm:p-6 lg:sticky lg:top-6"
                 style={{
                   boxShadow:
                     '0 6px 16px rgba(0,0,0,0.08), 0 0 0 1px rgba(0,0,0,0.04)',
@@ -509,15 +509,15 @@ export const AccommodationDetailModal: React.FC<AccommodationDetailModalProps> =
                       <button
                         type="button"
                         onClick={() => setCantidadDias(Math.max(1, cantidadDias - 1))}
-                        className="w-7 h-7 rounded-full border border-[#ebebeb] flex items-center justify-center text-xs font-bold hover:border-[#222222]"
+                        className="w-[36px] h-[36px] sm:w-8 sm:h-8 rounded-full border border-[#dddddd] flex items-center justify-center text-sm font-bold hover:border-[#222222] cursor-pointer"
                       >
                         -
                       </button>
-                      <span className="text-xs font-semibold w-4 text-center">{cantidadDias}</span>
+                      <span className="text-sm font-semibold min-w-[20px] text-center">{cantidadDias}</span>
                       <button
                         type="button"
                         onClick={() => setCantidadDias(cantidadDias + 1)}
-                        className="w-7 h-7 rounded-full border border-[#ebebeb] flex items-center justify-center text-xs font-bold hover:border-[#222222]"
+                        className="w-[36px] h-[36px] sm:w-8 sm:h-8 rounded-full border border-[#dddddd] flex items-center justify-center text-sm font-bold hover:border-[#222222] cursor-pointer"
                       >
                         +
                       </button>
@@ -672,7 +672,7 @@ export const AccommodationDetailModal: React.FC<AccommodationDetailModalProps> =
                   type="button"
                   onClick={handleBooking}
                   disabled={isSubmitting || (unidadesLibres !== null && unidadesLibres < 1)}
-                  className="w-full py-3.5 bg-[#ff385c] hover:bg-[#e00b41] text-white font-semibold text-[15px] rounded-xl transition-all shadow-md disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2 active:scale-98"
+                  className="w-full min-h-[48px] py-3.5 bg-[#ff385c] hover:bg-[#e00b41] text-white font-semibold text-[15px] rounded-xl transition-all shadow-md disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2 active:scale-98"
                 >
                   {isSubmitting ? (
                     <>

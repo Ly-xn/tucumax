@@ -139,9 +139,9 @@ export const MyBookingsView: React.FC<MyBookingsViewProps> = ({ onExploreCatalog
         </p>
         <button
           onClick={() => openAuthModal('login')}
-          className="px-6 py-3 bg-[#ff385c] hover:bg-[#e00b41] text-white font-semibold text-sm rounded-full transition-all cursor-pointer inline-flex items-center gap-2 shadow-sm"
+          className="w-full sm:w-auto min-h-[46px] px-6 py-3 bg-[#ff385c] hover:bg-[#e00b41] text-white font-semibold text-sm rounded-full transition-all cursor-pointer inline-flex items-center justify-center gap-2 shadow-sm"
         >
-          <User className="w-4 h-4" /> Ingresar o registrarme
+          <User className="w-[16px] h-[16px]" /> Ingresar o registrarme
         </button>
       </div>
     );
@@ -154,12 +154,12 @@ export const MyBookingsView: React.FC<MyBookingsViewProps> = ({ onExploreCatalog
   });
 
   return (
-    <div className="max-w-5xl mx-auto py-10 px-6 sm:px-12 animate-fade-in">
+    <div className="max-w-5xl mx-auto py-8 sm:py-10 px-[16px] sm:px-[32px] lg:px-[48px] animate-fade-in">
       {/* Top Banner */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#ebebeb]">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-[16px] pb-6 border-b border-[#ebebeb]">
         <div>
-          <h1 className="text-[28px] font-bold text-[#222222] tracking-tight">Mis Reservas</h1>
-          <p className="text-sm text-[#6a6a6a] mt-0.5">
+          <h1 className="text-[26px] sm:text-[28px] font-bold text-[#222222] tracking-tight">Mis Reservas</h1>
+          <p className="text-sm text-[#6a6a6a] mt-0.5 break-words">
             Cuenta de:{' '}
             <strong className="text-[#222222]">
               {currentClient.nombre} {currentClient.apellido}
@@ -168,20 +168,21 @@ export const MyBookingsView: React.FC<MyBookingsViewProps> = ({ onExploreCatalog
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 w-full md:w-auto">
           <button
             onClick={fetchReservas}
             title="Actualizar reservas"
-            className="p-2 rounded-full border border-[#ebebeb] hover:bg-[#f7f7f7] text-[#6a6a6a] transition-colors cursor-pointer"
+            aria-label="Actualizar reservas"
+            className="w-[44px] h-[44px] sm:w-[38px] sm:h-[38px] rounded-full border border-[#ebebeb] bg-white hover:bg-[#f7f7f7] text-[#6a6a6a] transition-colors cursor-pointer flex items-center justify-center shrink-0"
           >
-            <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`w-[16px] h-[16px] ${loading ? 'animate-spin' : ''}`} />
           </button>
 
           {/* Filter Pills */}
-          <div className="flex p-1 bg-white border border-[#ebebeb] rounded-full shadow-xs">
+          <div className="flex p-1 bg-white border border-[#ebebeb] rounded-full shadow-xs overflow-x-auto no-scrollbar max-w-full">
             <button
               onClick={() => setFilter('activas')}
-              className={`px-3.5 py-1 text-xs font-semibold rounded-full transition-all cursor-pointer ${
+              className={`px-3.5 py-2 sm:py-1.5 min-h-[38px] sm:min-h-0 text-xs font-semibold rounded-full transition-all cursor-pointer whitespace-nowrap ${
                 filter === 'activas'
                   ? 'bg-[#222222] text-white'
                   : 'text-[#6a6a6a] hover:text-[#222222]'
@@ -191,7 +192,7 @@ export const MyBookingsView: React.FC<MyBookingsViewProps> = ({ onExploreCatalog
             </button>
             <button
               onClick={() => setFilter('canceladas')}
-              className={`px-3.5 py-1 text-xs font-semibold rounded-full transition-all cursor-pointer ${
+              className={`px-3.5 py-2 sm:py-1.5 min-h-[38px] sm:min-h-0 text-xs font-semibold rounded-full transition-all cursor-pointer whitespace-nowrap ${
                 filter === 'canceladas'
                   ? 'bg-[#222222] text-white'
                   : 'text-[#6a6a6a] hover:text-[#222222]'
@@ -201,7 +202,7 @@ export const MyBookingsView: React.FC<MyBookingsViewProps> = ({ onExploreCatalog
             </button>
             <button
               onClick={() => setFilter('todas')}
-              className={`px-3.5 py-1 text-xs font-semibold rounded-full transition-all cursor-pointer ${
+              className={`px-3.5 py-2 sm:py-1.5 min-h-[38px] sm:min-h-0 text-xs font-semibold rounded-full transition-all cursor-pointer whitespace-nowrap ${
                 filter === 'todas'
                   ? 'bg-[#222222] text-white'
                   : 'text-[#6a6a6a] hover:text-[#222222]'
@@ -281,7 +282,7 @@ export const MyBookingsView: React.FC<MyBookingsViewProps> = ({ onExploreCatalog
                     <button
                       onClick={() => handleCancelBooking(reserva.id_reserva)}
                       disabled={cancellingId === reserva.id_reserva}
-                      className="px-3.5 py-1.5 border border-[#ebebeb] hover:border-red-400 hover:bg-red-50 text-red-600 rounded-lg text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
+                      className="w-full sm:w-auto min-h-[44px] sm:min-h-[36px] px-3.5 py-2 sm:py-1.5 border border-[#ebebeb] hover:border-red-400 hover:bg-red-50 text-red-600 rounded-xl sm:rounded-lg text-xs font-semibold transition-all cursor-pointer flex items-center justify-center gap-1.5 disabled:opacity-50"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                       {cancellingId === reserva.id_reserva ? 'Cancelando...' : 'Cancelar reserva'}
@@ -318,7 +319,7 @@ export const MyBookingsView: React.FC<MyBookingsViewProps> = ({ onExploreCatalog
                             </div>
                           </div>
 
-                          <div className="text-right shrink-0">
+                          <div className="text-left sm:text-right shrink-0">
                             <div className="text-xs text-[#6a6a6a]">
                               ${hab.precio_congelado.toLocaleString('es-AR')} × {hab.cantidad_dias} n.
                             </div>
@@ -361,7 +362,7 @@ export const MyBookingsView: React.FC<MyBookingsViewProps> = ({ onExploreCatalog
                           </div>
 
                           {ev.evento && (
-                            <div className="text-right shrink-0">
+                            <div className="text-left sm:text-right shrink-0">
                               <div className="text-[16px] font-bold text-[#222222]">
                                 {ev.evento.precio === 0
                                   ? 'Gratis'
@@ -412,7 +413,7 @@ export const MyBookingsView: React.FC<MyBookingsViewProps> = ({ onExploreCatalog
                             </div>
                           </div>
 
-                          <div className="text-right shrink-0">
+                          <div className="text-left sm:text-right shrink-0">
                             <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
                               Mesa confirmada
                             </span>
@@ -461,7 +462,7 @@ export const MyBookingsView: React.FC<MyBookingsViewProps> = ({ onExploreCatalog
                               </div>
                             </div>
 
-                            <div className="text-right shrink-0">
+                            <div className="text-left sm:text-right shrink-0">
                               <div className="text-xs text-[#6a6a6a]">
                                 ${basePrice.toLocaleString('es-AR')} × {circ.cant_personas} pas.
                               </div>

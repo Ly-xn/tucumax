@@ -194,8 +194,8 @@ export const ProfileModal: React.FC = () => {
         className="bg-white rounded-3xl w-full max-w-2xl overflow-hidden shadow-2xl border border-[#ebebeb] flex flex-col max-h-[90vh]"
         style={{ boxShadow: '0 12px 40px rgba(0,0,0,0.22)' }}
       >
-        {/* Header with generous symmetric padding px-7 py-5 */}
-        <div className="flex items-center justify-between px-7 py-5 border-b border-[#ebebeb] bg-white sticky top-0 z-10">
+        {/* Header with generous symmetric padding */}
+        <div className="flex items-center justify-between px-[20px] py-[16px] sm:px-7 sm:py-5 border-b border-[#ebebeb] bg-white sticky top-0 z-10">
           <div className="flex items-center gap-2">
             <span className="text-xs font-semibold uppercase tracking-wider text-[#ff385c] bg-red-50 px-3 py-1 rounded-full inline-flex items-center gap-1.5">
               <User className="w-3.5 h-3.5" />
@@ -207,7 +207,7 @@ export const ProfileModal: React.FC = () => {
           <button
             type="button"
             onClick={closeProfileModal}
-            className="w-9 h-9 rounded-full flex items-center justify-center text-[#222222] hover:bg-gray-100 transition-colors cursor-pointer shrink-0"
+            className="w-[44px] h-[44px] sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-[#222222] hover:bg-gray-100 transition-colors cursor-pointer shrink-0"
             aria-label="Cerrar modal"
           >
             <X className="w-5 h-5" />
@@ -215,11 +215,11 @@ export const ProfileModal: React.FC = () => {
         </div>
 
         {/* Tab navigation bar */}
-        <div className="px-7 pt-4 pb-2 border-b border-[#ebebeb] bg-white flex gap-2 overflow-x-auto">
+        <div className="px-[20px] sm:px-7 pt-3 pb-2.5 border-b border-[#ebebeb] bg-white flex gap-2 overflow-x-auto no-scrollbar">
           <button
             type="button"
             onClick={() => setActiveTab('personal')}
-            className={`px-4 py-2 text-xs font-semibold rounded-full transition-all flex items-center gap-2 cursor-pointer ${
+            className={`px-[16px] py-2 min-h-[40px] text-xs font-semibold rounded-full transition-all flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0 ${
               activeTab === 'personal'
                 ? 'bg-[#222222] text-white shadow-xs'
                 : 'text-[#6a6a6a] hover:text-[#222222] hover:bg-gray-100'
@@ -232,7 +232,7 @@ export const ProfileModal: React.FC = () => {
           <button
             type="button"
             onClick={() => setActiveTab('contacto')}
-            className={`px-4 py-2 text-xs font-semibold rounded-full transition-all flex items-center gap-2 cursor-pointer ${
+            className={`px-[16px] py-2 min-h-[40px] text-xs font-semibold rounded-full transition-all flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0 ${
               activeTab === 'contacto'
                 ? 'bg-[#222222] text-white shadow-xs'
                 : 'text-[#6a6a6a] hover:text-[#222222] hover:bg-gray-100'
@@ -248,7 +248,7 @@ export const ProfileModal: React.FC = () => {
           <button
             type="button"
             onClick={() => setActiveTab('pagos')}
-            className={`px-4 py-2 text-xs font-semibold rounded-full transition-all flex items-center gap-2 cursor-pointer ${
+            className={`px-[16px] py-2 min-h-[40px] text-xs font-semibold rounded-full transition-all flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0 ${
               activeTab === 'pagos'
                 ? 'bg-[#222222] text-white shadow-xs'
                 : 'text-[#6a6a6a] hover:text-[#222222] hover:bg-gray-100'
@@ -263,7 +263,7 @@ export const ProfileModal: React.FC = () => {
         </div>
 
         {/* Scrollable body content */}
-        <div className="overflow-y-auto p-7 space-y-6">
+        <div className="overflow-y-auto p-[20px] sm:p-7 space-y-6">
           {/* TAB 1: DATOS PERSONALES */}
           {activeTab === 'personal' && (
             <form onSubmit={handleSavePersonal} className="space-y-5">
@@ -385,7 +385,7 @@ export const ProfileModal: React.FC = () => {
                 <button
                   type="submit"
                   disabled={isSavingPersonal}
-                  className="px-6 py-2.5 bg-[#ff385c] hover:bg-[#e00b41] text-white text-xs font-bold rounded-xl transition-all shadow-sm hover:shadow-md disabled:opacity-50 cursor-pointer flex items-center gap-2 active:scale-98"
+                  className="w-full sm:w-auto min-h-[44px] px-6 py-2.5 bg-[#ff385c] hover:bg-[#e00b41] text-white text-xs font-bold rounded-xl transition-all shadow-sm hover:shadow-md disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2 active:scale-98"
                 >
                   <Save className="w-3.5 h-3.5" />
                   <span>{isSavingPersonal ? 'Guardando...' : 'Guardar cambios personales'}</span>
@@ -444,19 +444,19 @@ export const ProfileModal: React.FC = () => {
                 </div>
 
                 {/* Form to add email */}
-                <form onSubmit={handleAddEmail} className="flex gap-2">
+                <form onSubmit={handleAddEmail} className="flex flex-col sm:flex-row gap-2.5">
                   <input
                     type="email"
                     required
                     value={newEmail}
                     onChange={(e) => setNewEmail(e.target.value)}
                     placeholder="Nuevo correo electrónico..."
-                    className="flex-1 px-4 py-2.5 text-xs border border-[#ebebeb] rounded-xl focus:outline-none focus:border-[#222222] bg-white text-[#222222]"
+                    className="flex-1 min-h-[44px] px-[16px] py-2.5 text-sm sm:text-xs border border-[#ebebeb] rounded-xl focus:outline-none focus:border-[#222222] bg-white text-[#222222]"
                   />
                   <button
                     type="submit"
                     disabled={isAddingEmail || !newEmail.trim()}
-                    className="px-4 py-2.5 bg-[#222222] hover:bg-black text-white text-xs font-semibold rounded-xl transition-all disabled:opacity-50 cursor-pointer flex items-center gap-1.5 shrink-0"
+                    className="w-full sm:w-auto min-h-[44px] px-[16px] py-2.5 bg-[#222222] hover:bg-black text-white text-xs font-semibold rounded-xl transition-all disabled:opacity-50 cursor-pointer flex items-center justify-center gap-1.5 shrink-0"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>Agregar correo</span>
@@ -508,19 +508,19 @@ export const ProfileModal: React.FC = () => {
                 </div>
 
                 {/* Form to add phone */}
-                <form onSubmit={handleAddPhone} className="flex gap-2">
+                <form onSubmit={handleAddPhone} className="flex flex-col sm:flex-row gap-2.5">
                   <input
                     type="tel"
                     required
                     value={newPhone}
                     onChange={(e) => setNewPhone(e.target.value)}
                     placeholder="Ej. +54 9 381 555-1234"
-                    className="flex-1 px-4 py-2.5 text-xs border border-[#ebebeb] rounded-xl focus:outline-none focus:border-[#222222] bg-white text-[#222222]"
+                    className="flex-1 min-h-[44px] px-[16px] py-2.5 text-sm sm:text-xs border border-[#ebebeb] rounded-xl focus:outline-none focus:border-[#222222] bg-white text-[#222222]"
                   />
                   <button
                     type="submit"
                     disabled={isAddingPhone || !newPhone.trim()}
-                    className="px-4 py-2.5 bg-[#222222] hover:bg-black text-white text-xs font-semibold rounded-xl transition-all disabled:opacity-50 cursor-pointer flex items-center gap-1.5 shrink-0"
+                    className="w-full sm:w-auto min-h-[44px] px-[16px] py-2.5 bg-[#222222] hover:bg-black text-white text-xs font-semibold rounded-xl transition-all disabled:opacity-50 cursor-pointer flex items-center justify-center gap-1.5 shrink-0"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>Agregar teléfono</span>
@@ -637,7 +637,7 @@ export const ProfileModal: React.FC = () => {
                     <button
                       type="submit"
                       disabled={isAddingPago}
-                      className="px-5 py-2 bg-[#ff385c] hover:bg-[#e00b41] text-white text-xs font-bold rounded-xl transition-all shadow-sm hover:shadow-md disabled:opacity-50 cursor-pointer flex items-center gap-1.5 active:scale-98"
+                      className="w-full sm:w-auto min-h-[44px] px-5 py-2.5 bg-[#ff385c] hover:bg-[#e00b41] text-white text-xs font-bold rounded-xl transition-all shadow-sm hover:shadow-md disabled:opacity-50 cursor-pointer flex items-center justify-center gap-1.5 active:scale-98"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>{isAddingPago ? 'Guardando...' : 'Asociar medio de pago'}</span>
@@ -650,11 +650,11 @@ export const ProfileModal: React.FC = () => {
         </div>
 
         {/* Modal footer */}
-        <div className="p-4 sm:p-5 border-t border-[#ebebeb] bg-white flex justify-end">
+        <div className="p-[16px] sm:p-5 border-t border-[#ebebeb] bg-white flex justify-end">
           <button
             type="button"
             onClick={closeProfileModal}
-            className="px-6 py-2.5 bg-[#222222] hover:bg-black text-white text-xs font-bold rounded-xl transition-all cursor-pointer shadow-sm active:scale-98"
+            className="w-full sm:w-auto min-h-[44px] px-6 py-2.5 bg-[#222222] hover:bg-black text-white text-xs font-bold rounded-xl transition-all cursor-pointer shadow-sm active:scale-98"
           >
             Listo
           </button>

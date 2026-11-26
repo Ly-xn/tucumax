@@ -378,10 +378,10 @@ export const ConsultasPanelView: React.FC = () => {
     queried: boolean,
     loading: boolean
   ) => (
-    <div className="px-6 py-[16px] border-b border-[#ebebeb] bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-      <div className="flex items-center gap-2.5 flex-wrap">
+    <div className="px-[16px] sm:px-6 py-[16px] border-b border-[#ebebeb] bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+      <div className="flex items-center gap-2 flex-wrap min-w-0">
         <span className="text-[14px] font-semibold text-[#222222]">Resultados de la consulta</span>
-        <code className="text-[11px] font-medium text-[#6a6a6a] bg-[#f7f7f7] border border-[#ebebeb] px-2.5 py-0.5 rounded-full">
+        <code className="text-[11px] font-medium text-[#6a6a6a] bg-[#f7f7f7] border border-[#ebebeb] px-2.5 py-0.5 rounded-full break-all sm:break-normal max-w-full">
           {endpointLabel}
         </code>
       </div>
@@ -419,8 +419,8 @@ export const ConsultasPanelView: React.FC = () => {
         </div>
       </div>
 
-      {/* 1..5 Numbered Sub-tab Selector */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+      {/* 1..5 Numbered Sub-tab Selector (horizontal swipe pills on mobile/tablet, 5-col grid on desktop) */}
+      <div className="flex overflow-x-auto no-scrollbar gap-2.5 pb-1 snap-x snap-mandatory lg:grid lg:grid-cols-5 lg:gap-3 lg:overflow-visible lg:pb-0">
         {TABS.map((tab) => {
           const isActive = activeTab === tab.id;
           return (
@@ -428,7 +428,7 @@ export const ConsultasPanelView: React.FC = () => {
               key={tab.id}
               type="button"
               onClick={() => setActiveTab(tab.id)}
-              className={`group text-left p-3.5 rounded-2xl border transition-all cursor-pointer flex items-start gap-2.5 ${
+              className={`group text-left p-3.5 min-w-[215px] sm:min-w-[235px] lg:min-w-0 min-h-[48px] shrink-0 snap-start rounded-2xl border transition-all cursor-pointer flex items-start gap-2.5 ${
                 isActive
                   ? 'bg-white border-[#ff385c] ring-2 ring-[#ff385c]/15 shadow-sm'
                   : 'bg-white border-[#ebebeb] hover:border-[#c1c1c1] hover:shadow-xs'
@@ -498,7 +498,7 @@ export const ConsultasPanelView: React.FC = () => {
                 value={q1Localidad}
                 onChange={(e) => setQ1Localidad(e.target.value)}
                 disabled={loadingCatalogs || localidades.length === 0}
-                className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#dddddd] rounded-xl text-[#222222] focus:outline-none focus:border-[#222222] transition-colors disabled:bg-[#f7f7f7]"
+                className="w-full min-h-[44px] px-3.5 py-2.5 text-sm bg-white border border-[#dddddd] rounded-xl text-[#222222] focus:outline-none focus:border-[#222222] transition-colors disabled:bg-[#f7f7f7]"
               >
                 {loadingCatalogs ? (
                   <option value="">Cargando localidades...</option>
@@ -526,7 +526,7 @@ export const ConsultasPanelView: React.FC = () => {
                 type="date"
                 value={q1Desde}
                 onChange={(e) => setQ1Desde(e.target.value)}
-                className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#dddddd] rounded-xl text-[#222222] focus:outline-none focus:border-[#222222] transition-colors"
+                className="w-full min-h-[44px] px-3.5 py-2.5 text-sm bg-white border border-[#dddddd] rounded-xl text-[#222222] focus:outline-none focus:border-[#222222] transition-colors"
               />
             </div>
 
@@ -542,7 +542,7 @@ export const ConsultasPanelView: React.FC = () => {
                 type="date"
                 value={q1Hasta}
                 onChange={(e) => setQ1Hasta(e.target.value)}
-                className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#dddddd] rounded-xl text-[#222222] focus:outline-none focus:border-[#222222] transition-colors"
+                className="w-full min-h-[44px] px-3.5 py-2.5 text-sm bg-white border border-[#dddddd] rounded-xl text-[#222222] focus:outline-none focus:border-[#222222] transition-colors"
               />
             </div>
 
@@ -550,7 +550,7 @@ export const ConsultasPanelView: React.FC = () => {
               <button
                 type="submit"
                 disabled={q1Loading || loadingCatalogs || !q1Localidad}
-                className="w-full px-5 py-2.5 bg-[#ff385c] hover:bg-[#e00b41] text-white text-sm font-semibold rounded-xl transition-all shadow-xs hover:shadow-sm disabled:opacity-50 cursor-pointer inline-flex items-center justify-center gap-2"
+                className="w-full min-h-[44px] px-5 py-2.5 bg-[#ff385c] hover:bg-[#e00b41] text-white text-sm font-semibold rounded-xl transition-all shadow-xs hover:shadow-sm disabled:opacity-50 cursor-pointer inline-flex items-center justify-center gap-2"
               >
                 <Search className="w-[16px] h-[16px] shrink-0" />
                 <span>{q1Loading ? 'Consultando...' : 'Consultar'}</span>
@@ -571,7 +571,7 @@ export const ConsultasPanelView: React.FC = () => {
               type="button"
               onClick={handleRunQ2}
               disabled={q2Loading}
-              className="px-[16px] py-2 bg-[#ff385c] hover:bg-[#e00b41] text-white text-xs font-semibold rounded-xl transition-all shadow-xs disabled:opacity-50 cursor-pointer inline-flex items-center justify-center gap-2 shrink-0"
+              className="w-full sm:w-auto min-h-[44px] px-[16px] py-2 bg-[#ff385c] hover:bg-[#e00b41] text-white text-xs font-semibold rounded-xl transition-all shadow-xs disabled:opacity-50 cursor-pointer inline-flex items-center justify-center gap-2 shrink-0"
             >
               <RefreshCw className={`w-[14px] h-[14px] shrink-0 ${q2Loading ? 'animate-spin' : ''}`} />
               <span>{q2Loading ? 'Actualizando...' : 'Actualizar'}</span>
@@ -593,7 +593,7 @@ export const ConsultasPanelView: React.FC = () => {
                 id="q3-mes"
                 value={q3Mes}
                 onChange={(e) => setQ3Mes(Number(e.target.value))}
-                className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#dddddd] rounded-xl text-[#222222] focus:outline-none focus:border-[#222222] transition-colors"
+                className="w-full min-h-[44px] px-3.5 py-2.5 text-sm bg-white border border-[#dddddd] rounded-xl text-[#222222] focus:outline-none focus:border-[#222222] transition-colors"
               >
                 {MESES.map((m) => (
                   <option key={m.value} value={m.value}>
@@ -614,7 +614,7 @@ export const ConsultasPanelView: React.FC = () => {
                 id="q3-anio"
                 value={q3Anio}
                 onChange={(e) => setQ3Anio(e.target.value)}
-                className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#dddddd] rounded-xl text-[#222222] focus:outline-none focus:border-[#222222] transition-colors"
+                className="w-full min-h-[44px] px-3.5 py-2.5 text-sm bg-white border border-[#dddddd] rounded-xl text-[#222222] focus:outline-none focus:border-[#222222] transition-colors"
               >
                 {ANIOS_OPCIONES.map((a) => (
                   <option key={a.value || 'all'} value={a.value}>
@@ -628,7 +628,7 @@ export const ConsultasPanelView: React.FC = () => {
               <button
                 type="submit"
                 disabled={q3Loading}
-                className="w-full px-5 py-2.5 bg-[#ff385c] hover:bg-[#e00b41] text-white text-sm font-semibold rounded-xl transition-all shadow-xs hover:shadow-sm disabled:opacity-50 cursor-pointer inline-flex items-center justify-center gap-2"
+                className="w-full min-h-[44px] px-5 py-2.5 bg-[#ff385c] hover:bg-[#e00b41] text-white text-sm font-semibold rounded-xl transition-all shadow-xs hover:shadow-sm disabled:opacity-50 cursor-pointer inline-flex items-center justify-center gap-2"
               >
                 <Search className="w-[16px] h-[16px] shrink-0" />
                 <span>{q3Loading ? 'Consultando...' : 'Consultar'}</span>
@@ -652,7 +652,7 @@ export const ConsultasPanelView: React.FC = () => {
                 value={q4CircuitoId}
                 onChange={(e) => setQ4CircuitoId(e.target.value)}
                 disabled={loadingCatalogs || circuitos.length === 0}
-                className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#dddddd] rounded-xl text-[#222222] focus:outline-none focus:border-[#222222] transition-colors disabled:bg-[#f7f7f7]"
+                className="w-full min-h-[44px] px-3.5 py-2.5 text-sm bg-white border border-[#dddddd] rounded-xl text-[#222222] focus:outline-none focus:border-[#222222] transition-colors disabled:bg-[#f7f7f7]"
               >
                 {loadingCatalogs ? (
                   <option value="">Cargando circuitos...</option>
@@ -672,7 +672,7 @@ export const ConsultasPanelView: React.FC = () => {
               <button
                 type="submit"
                 disabled={q4Loading || loadingCatalogs || !q4CircuitoId}
-                className="w-full px-5 py-2.5 bg-[#ff385c] hover:bg-[#e00b41] text-white text-sm font-semibold rounded-xl transition-all shadow-xs hover:shadow-sm disabled:opacity-50 cursor-pointer inline-flex items-center justify-center gap-2"
+                className="w-full min-h-[44px] px-5 py-2.5 bg-[#ff385c] hover:bg-[#e00b41] text-white text-sm font-semibold rounded-xl transition-all shadow-xs hover:shadow-sm disabled:opacity-50 cursor-pointer inline-flex items-center justify-center gap-2"
               >
                 <Search className="w-[16px] h-[16px] shrink-0" />
                 <span>{q4Loading ? 'Consultando...' : 'Consultar'}</span>
@@ -695,7 +695,7 @@ export const ConsultasPanelView: React.FC = () => {
                 id="q5-mes"
                 value={q5Mes}
                 onChange={(e) => setQ5Mes(Number(e.target.value))}
-                className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#dddddd] rounded-xl text-[#222222] focus:outline-none focus:border-[#222222] transition-colors"
+                className="w-full min-h-[44px] px-3.5 py-2.5 text-sm bg-white border border-[#dddddd] rounded-xl text-[#222222] focus:outline-none focus:border-[#222222] transition-colors"
               >
                 {MESES.map((m) => (
                   <option key={m.value} value={m.value}>
@@ -716,7 +716,7 @@ export const ConsultasPanelView: React.FC = () => {
                 id="q5-anio"
                 value={q5Anio}
                 onChange={(e) => setQ5Anio(e.target.value)}
-                className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#dddddd] rounded-xl text-[#222222] focus:outline-none focus:border-[#222222] transition-colors"
+                className="w-full min-h-[44px] px-3.5 py-2.5 text-sm bg-white border border-[#dddddd] rounded-xl text-[#222222] focus:outline-none focus:border-[#222222] transition-colors"
               >
                 {ANIOS_OPCIONES.map((a) => (
                   <option key={a.value || 'all'} value={a.value}>
@@ -730,7 +730,7 @@ export const ConsultasPanelView: React.FC = () => {
               <button
                 type="submit"
                 disabled={q5Loading}
-                className="w-full px-5 py-2.5 bg-[#ff385c] hover:bg-[#e00b41] text-white text-sm font-semibold rounded-xl transition-all shadow-xs hover:shadow-sm disabled:opacity-50 cursor-pointer inline-flex items-center justify-center gap-2"
+                className="w-full min-h-[44px] px-5 py-2.5 bg-[#ff385c] hover:bg-[#e00b41] text-white text-sm font-semibold rounded-xl transition-all shadow-xs hover:shadow-sm disabled:opacity-50 cursor-pointer inline-flex items-center justify-center gap-2"
               >
                 <Search className="w-[16px] h-[16px] shrink-0" />
                 <span>{q5Loading ? 'Consultando...' : 'Consultar'}</span>
@@ -804,8 +804,8 @@ export const ConsultasPanelView: React.FC = () => {
                 `No hay eventos registrados en ${q1Localidad} entre el ${formatDateOnly(q1Desde)} y el ${formatDateOnly(q1Hasta)}. Probá ampliando el rango de fechas o eligiendo otra localidad.`
               )
             ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse">
+              <div className="overflow-x-auto w-full">
+                <table className="w-full min-w-[640px] text-left border-collapse">
                   <thead>
                     <tr className="bg-[#f7f7f7] border-b border-[#ebebeb] text-[11px] font-semibold uppercase tracking-wider text-[#6a6a6a]">
                       <th className="px-5 py-3.5">Evento</th>
@@ -867,8 +867,8 @@ export const ConsultasPanelView: React.FC = () => {
                 'Todavía no hay restaurantes en la base de datos que superen el mínimo de 2 reseñas registradas.'
               )
             ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse">
+              <div className="overflow-x-auto w-full">
+                <table className="w-full min-w-[480px] text-left border-collapse">
                   <thead>
                     <tr className="bg-[#f7f7f7] border-b border-[#ebebeb] text-[11px] font-semibold uppercase tracking-wider text-[#6a6a6a]">
                       <th className="px-5 py-3.5">Restaurante</th>
@@ -927,8 +927,8 @@ export const ConsultasPanelView: React.FC = () => {
                 `No hay eventos programados para ${MESES.find((m) => m.value === q3Mes)?.label}${q3Anio ? ` de ${q3Anio}` : ''}. Probá con otro mes o seleccionando "Todos los años".`
               )
             ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse">
+              <div className="overflow-x-auto w-full">
+                <table className="w-full min-w-[500px] text-left border-collapse">
                   <thead>
                     <tr className="bg-[#f7f7f7] border-b border-[#ebebeb] text-[11px] font-semibold uppercase tracking-wider text-[#6a6a6a]">
                       <th className="px-5 py-3.5">Evento</th>
@@ -1005,8 +1005,8 @@ export const ConsultasPanelView: React.FC = () => {
                 'No se encontraron lugares turísticos cargados para el circuito seleccionado.'
               )
             ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse">
+              <div className="overflow-x-auto w-full">
+                <table className="w-full min-w-[640px] text-left border-collapse">
                   <thead>
                     <tr className="bg-[#f7f7f7] border-b border-[#ebebeb] text-[11px] font-semibold uppercase tracking-wider text-[#6a6a6a]">
                       <th className="px-5 py-3.5">Circuito</th>
@@ -1069,8 +1069,8 @@ export const ConsultasPanelView: React.FC = () => {
                 `No hay reservas activas de habitación registradas con fecha de inicio en ${MESES.find((m) => m.value === q5Mes)?.label}${q5Anio ? ` de ${q5Anio}` : ''}.`
               )
             ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse">
+              <div className="overflow-x-auto w-full">
+                <table className="w-full min-w-[780px] text-left border-collapse">
                   <thead>
                     <tr className="bg-[#f7f7f7] border-b border-[#ebebeb] text-[11px] font-semibold uppercase tracking-wider text-[#6a6a6a]">
                       <th className="px-5 py-3.5">ID Reserva</th>

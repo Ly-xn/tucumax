@@ -91,13 +91,13 @@ export const CategoryFilterBar: React.FC<CategoryFilterBarProps> = ({
     return null;
   };
 
-  if (mode === 'reservas') return null;
+  if (mode === 'reservas' || mode === 'consultas') return null;
 
   return (
-    <div className="w-full bg-white border-b border-[#ebebeb] px-4 sm:px-8 lg:px-12 py-3">
-      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+    <div className="w-full bg-white border-b border-[#ebebeb] px-[16px] sm:px-[24px] lg:px-[40px] py-3">
+      <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 min-w-0">
         {/* Category Icons Row */}
-        <div className="flex items-center gap-6 overflow-x-auto pb-1 max-w-full scrollbar-none">
+        <div className="flex items-center gap-5 sm:gap-6 overflow-x-auto pb-1 w-full md:w-auto max-w-full no-scrollbar min-w-0">
           <button
             onClick={() => {
               setSelectedTipo(null);
@@ -183,7 +183,7 @@ export const CategoryFilterBar: React.FC<CategoryFilterBarProps> = ({
 
           {mode === 'circuitos' && (
             <div className="flex items-center gap-2 text-xs text-[#6a6a6a] py-1">
-              <Route className="w-4 h-4 text-[#ff385c]" />
+              <Route className="w-[16px] h-[16px] text-[#ff385c] shrink-0" />
               <span>Explorá las mejores rutas y excursiones guiadas con salidas semanales</span>
             </div>
           )}
@@ -210,7 +210,7 @@ export const CategoryFilterBar: React.FC<CategoryFilterBarProps> = ({
 
         {/* Secondary chips for Alojamientos */}
         {mode === 'alojamientos' && servicios.length > 0 && (
-          <div className="flex items-center gap-2 overflow-x-auto max-w-full pb-1">
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar max-w-full pb-1 min-w-0">
             <span className="text-[11px] uppercase tracking-wider text-[#6a6a6a] font-semibold shrink-0">
               Servicios:
             </span>
@@ -220,7 +220,7 @@ export const CategoryFilterBar: React.FC<CategoryFilterBarProps> = ({
                 <button
                   key={srv.id_servicio}
                   onClick={() => setSelectedServicio(isSelected ? null : srv.id_servicio)}
-                  className={`px-3 py-1.5 rounded-full text-xs font-medium border flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap shrink-0 ${
+                  className={`px-3 py-1.5 min-h-[36px] rounded-full text-xs font-medium border flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                     isSelected
                       ? 'bg-[#222222] text-white border-[#222222]'
                       : 'bg-white border-[#ebebeb] hover:border-[#c1c1c1] text-[#222222]'
@@ -236,7 +236,7 @@ export const CategoryFilterBar: React.FC<CategoryFilterBarProps> = ({
 
         {/* Secondary chips for Restaurantes: Características */}
         {mode === 'restaurantes' && caracteristicasResto.length > 0 && (
-          <div className="flex items-center gap-2 overflow-x-auto max-w-full pb-1">
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar max-w-full pb-1 min-w-0">
             <span className="text-[11px] uppercase tracking-wider text-[#6a6a6a] font-semibold shrink-0">
               Filtro:
             </span>
@@ -246,7 +246,7 @@ export const CategoryFilterBar: React.FC<CategoryFilterBarProps> = ({
                 <button
                   key={c.id_caract}
                   onClick={() => setSelectedCaract(isSelected ? null : c.id_caract)}
-                  className={`px-3 py-1.5 rounded-full text-xs font-medium border flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap shrink-0 ${
+                  className={`px-3 py-1.5 min-h-[36px] rounded-full text-xs font-medium border flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                     isSelected
                       ? 'bg-[#222222] text-white border-[#222222]'
                       : 'bg-white border-[#ebebeb] hover:border-[#c1c1c1] text-[#222222]'

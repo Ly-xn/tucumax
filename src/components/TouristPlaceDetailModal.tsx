@@ -105,17 +105,17 @@ export const TouristPlaceDetailModal: React.FC<TouristPlaceDetailModalProps> = (
         style={{ boxShadow: '0 8px 32px rgba(0,0,0,0.25)' }}
       >
         {/* Top Sticky Bar */}
-        <div className="flex items-center justify-between px-7 py-5 border-b border-[#ebebeb] bg-white sticky top-0 z-20">
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#ff385c] bg-red-50 px-3 py-1 rounded-full flex items-center gap-1.5">
+        <div className="flex items-center justify-between px-[18px] py-[14px] sm:px-7 sm:py-5 border-b border-[#ebebeb] bg-white sticky top-0 z-20">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#ff385c] bg-red-50 px-3 py-1 rounded-full flex items-center gap-1.5 shrink-0">
               <Compass className="w-3.5 h-3.5" /> Punto de Interés
             </span>
-            <span className="text-xs text-[#6a6a6a]">Tucumán</span>
+            <span className="text-xs text-[#6a6a6a] truncate">Tucumán</span>
           </div>
 
           <button
             onClick={onClose}
-            className="w-9 h-9 rounded-full flex items-center justify-center text-[#222222] hover:bg-gray-100 transition-colors cursor-pointer shrink-0"
+            className="w-[44px] h-[44px] sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-[#222222] hover:bg-gray-100 transition-colors cursor-pointer shrink-0"
             aria-label="Cerrar modal"
           >
             <X className="w-5 h-5" />
@@ -123,16 +123,16 @@ export const TouristPlaceDetailModal: React.FC<TouristPlaceDetailModalProps> = (
         </div>
 
         {/* Content */}
-        <div className="overflow-y-auto p-6 space-y-6">
+        <div className="overflow-y-auto p-[16px] sm:p-6 space-y-6">
           {/* Header Title */}
           <div>
-            <h1 className="text-[24px] sm:text-[28px] font-bold text-[#222222] leading-tight">
+            <h1 className="text-[22px] sm:text-[28px] font-bold text-[#222222] leading-tight">
               {lugar.nombre_lugar}
             </h1>
-            <div className="flex flex-wrap items-center gap-3 mt-1 text-[14px] text-[#222222]">
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 mt-1.5 text-[14px] text-[#222222]">
               {dynamicRating !== null && dynamicRating !== undefined && (
                 <div className="flex items-center gap-1 font-semibold">
-                  <Star className="w-4 h-4 fill-[#222222] text-[#222222]" />
+                  <Star className="w-[16px] h-[16px] fill-[#222222] text-[#222222]" />
                   <span>{dynamicRating.toFixed(1)}</span>
                   <span className="text-[#6a6a6a] font-normal">
                     ({dynamicCount} {dynamicCount === 1 ? 'reseña' : 'reseñas'})
@@ -141,14 +141,14 @@ export const TouristPlaceDetailModal: React.FC<TouristPlaceDetailModalProps> = (
               )}
               <span className="text-[#c1c1c1]">•</span>
               <div className="flex items-center gap-1 text-[#6a6a6a]">
-                <MapPin className="w-4 h-4 text-[#ff385c]" />
+                <MapPin className="w-[16px] h-[16px] text-[#ff385c] shrink-0" />
                 <span>{lugar.direccion}</span>
               </div>
             </div>
           </div>
 
           {/* Hero Image */}
-          <div className="w-full h-[280px] sm:h-[360px] rounded-2xl overflow-hidden bg-[#ebebeb]">
+          <div className="w-full h-[210px] sm:h-[340px] rounded-2xl overflow-hidden bg-[#ebebeb]">
             <img
               src={heroImage}
               alt={lugar.nombre_lugar}
@@ -239,31 +239,31 @@ export const TouristPlaceDetailModal: React.FC<TouristPlaceDetailModalProps> = (
               </h3>
               <div className="space-y-3">
                 {lugar.circuitos.map((circ) => (
-                  <div
-                    key={circ.id_circuito}
-                    className="p-4 sm:p-5 rounded-2xl border border-[#ebebeb] bg-white flex items-center justify-between hover:border-[#222222] transition-colors gap-3"
-                  >
-                    <div>
-                      <h4 className="text-[14px] font-bold text-[#222222]">{circ.nombre}</h4>
-                      <p className="text-xs text-[#6a6a6a] mt-0.5">{circ.descripcion}</p>
+                    <div
+                      key={circ.id_circuito}
+                      className="p-[16px] sm:p-5 rounded-2xl border border-[#ebebeb] bg-white flex flex-col sm:flex-row sm:items-center justify-between hover:border-[#222222] transition-colors gap-3"
+                    >
+                      <div>
+                        <h4 className="text-[14px] font-bold text-[#222222]">{circ.nombre}</h4>
+                        <p className="text-xs text-[#6a6a6a] mt-0.5">{circ.descripcion}</p>
+                      </div>
+                      <div className="flex sm:flex-col items-center sm:items-end justify-between sm:justify-center gap-2 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-[#ebebeb]">
+                        <span className="text-xs font-bold text-[#222222] block">
+                          Desde ${circ.precio_base.toLocaleString('es-AR')}
+                        </span>
+                        {onSelectCircuito && (
+                          <button
+                            onClick={() => {
+                              onClose();
+                              onSelectCircuito(circ.id_circuito);
+                            }}
+                            className="min-h-[44px] sm:min-h-0 px-3 sm:px-0 py-1.5 sm:py-0 rounded-lg bg-rose-50 sm:bg-transparent text-xs font-semibold text-[#ff385c] hover:underline cursor-pointer"
+                          >
+                            Ver circuito →
+                          </button>
+                        )}
+                      </div>
                     </div>
-                    <div className="text-right shrink-0">
-                      <span className="text-xs font-bold text-[#222222] block">
-                        Desde ${circ.precio_base.toLocaleString('es-AR')}
-                      </span>
-                      {onSelectCircuito && (
-                        <button
-                          onClick={() => {
-                            onClose();
-                            onSelectCircuito(circ.id_circuito);
-                          }}
-                          className="text-[11px] font-semibold text-[#ff385c] hover:underline cursor-pointer"
-                        >
-                          Ver circuito →
-                        </button>
-                      )}
-                    </div>
-                  </div>
                 ))}
               </div>
             </div>

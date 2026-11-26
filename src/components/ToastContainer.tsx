@@ -8,7 +8,7 @@ export const ToastContainer: React.FC = () => {
   if (toasts.length === 0) return null;
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none">
+    <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:bottom-6 sm:right-6 sm:max-w-md z-50 flex flex-col gap-2 pointer-events-none">
       {toasts.map((toast) => {
         const isSuccess = toast.type === 'success';
         const isError = toast.type === 'error';
@@ -16,7 +16,7 @@ export const ToastContainer: React.FC = () => {
         return (
           <div
             key={toast.id}
-            className={`pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl shadow-lg border transition-all transform duration-300 animate-slide-up ${
+            className={`pointer-events-auto flex items-center gap-3 px-[16px] py-3 rounded-xl shadow-lg border transition-all transform duration-300 animate-slide-up ${
               isSuccess
                 ? 'bg-[#ffffff] border-[#ebebeb] text-[#222222]'
                 : isError

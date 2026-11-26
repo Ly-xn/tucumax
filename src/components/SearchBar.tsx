@@ -66,10 +66,10 @@ export const SearchBar: React.FC<SearchBarProps> = ({
   };
 
   return (
-    <div className="w-full flex flex-col items-center py-6 px-4">
-      {/* Floating Capsule (Airbnb style) */}
+    <div className="w-full flex flex-col items-center py-5 sm:py-6 px-[16px]">
+      {/* Floating Capsule (stacks vertically on mobile, Airbnb capsule on md+) */}
       <div
-        className={`w-full max-w-[860px] bg-white rounded-full border p-2 flex items-center transition-all duration-200 ${
+        className={`w-full max-w-[860px] bg-white rounded-3xl md:rounded-full border p-3 md:p-2 flex flex-col md:flex-row md:items-center transition-all duration-200 ${
           activeSegment ? 'border-[#222222]/40 bg-zinc-50/50' : 'border-[#ebebeb]'
         }`}
         style={{
@@ -77,18 +77,18 @@ export const SearchBar: React.FC<SearchBarProps> = ({
             '0px 0px 0px 1px rgba(0,0,0,0.02), 0px 2px 6px 0px rgba(0,0,0,0.04), 0px 4px 8px 0px rgba(0,0,0,0.08)',
         }}
       >
-        {/* Field 1: Dónde */}
+        {/* Field 1: Búsqueda */}
         <div
           onClick={() => setActiveSegment('where')}
-          className={`flex-1 px-5 py-2 rounded-full cursor-pointer transition-colors relative ${
+          className={`flex-1 min-w-0 px-3.5 md:px-5 py-2.5 md:py-2 rounded-2xl md:rounded-full cursor-pointer transition-colors relative border-b border-[#ebebeb] md:border-b-0 ${
             activeSegment === 'where' ? 'bg-white shadow-sm' : 'hover:bg-[#f7f7f7]'
           }`}
         >
-          <div className="text-[12px] font-bold text-[#222222] uppercase tracking-wider flex items-center gap-1.5">
-            <MapPin className="w-3.5 h-3.5 text-[#ff385c]" />
+          <div className="text-[11px] md:text-[12px] font-bold text-[#222222] uppercase tracking-wider flex items-center gap-1.5">
+            <MapPin className="w-3.5 h-3.5 text-[#ff385c] shrink-0" />
             Búsqueda
           </div>
-          <div className="relative flex items-center">
+          <div className="relative flex items-center mt-0.5">
             <input
               type="text"
               value={destination}
@@ -96,7 +96,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
               onFocus={() => setActiveSegment('where')}
               onKeyDown={(e) => e.key === 'Enter' && onSearch()}
               placeholder={getPlaceholder()}
-              className="w-full bg-transparent text-[14px] text-[#222222] placeholder-[#6a6a6a] focus:outline-none truncate pr-6"
+              className="w-full min-h-[28px] bg-transparent text-[14px] text-[#222222] placeholder-[#6a6a6a] focus:outline-none truncate pr-6"
             />
             {destination && (
               <button
@@ -106,8 +106,9 @@ export const SearchBar: React.FC<SearchBarProps> = ({
                   setDestination('');
                   onSearch();
                 }}
-                className="w-5 h-5 rounded-full bg-[#ebebeb] hover:bg-[#c1c1c1] text-[#222222] flex items-center justify-center text-xs shrink-0 cursor-pointer transition-colors"
+                className="w-6 h-6 rounded-full bg-[#ebebeb] hover:bg-[#c1c1c1] text-[#222222] flex items-center justify-center text-xs shrink-0 cursor-pointer transition-colors"
                 title="Borrar texto"
+                aria-label="Borrar búsqueda"
               >
                 <X className="w-3 h-3" />
               </button>
@@ -115,18 +116,18 @@ export const SearchBar: React.FC<SearchBarProps> = ({
           </div>
         </div>
 
-        {/* Vertical Divider */}
-        <div className="w-[1px] h-8 bg-[#ebebeb]" />
+        {/* Vertical Divider (desktop/tablet) */}
+        <div className="hidden md:block w-[1px] h-[32px] bg-[#ebebeb] shrink-0" />
 
         {/* Field 2: Fechas */}
         <div
           onClick={() => setActiveSegment('when')}
-          className={`flex-1 px-5 py-2 rounded-full cursor-pointer transition-colors relative ${
+          className={`flex-1 min-w-0 px-3.5 md:px-5 py-2.5 md:py-2 rounded-2xl md:rounded-full cursor-pointer transition-colors relative border-b border-[#ebebeb] md:border-b-0 ${
             activeSegment === 'when' ? 'bg-white shadow-sm' : 'hover:bg-[#f7f7f7]'
           }`}
         >
-          <div className="text-[12px] font-bold text-[#222222] uppercase tracking-wider flex items-center gap-1.5">
-            <Calendar className="w-3.5 h-3.5 text-[#ff385c]" />
+          <div className="text-[11px] md:text-[12px] font-bold text-[#222222] uppercase tracking-wider flex items-center gap-1.5">
+            <Calendar className="w-3.5 h-3.5 text-[#ff385c] shrink-0" />
             Fechas
           </div>
           <input
@@ -134,34 +135,35 @@ export const SearchBar: React.FC<SearchBarProps> = ({
             value={checkInDate}
             onChange={(e) => setCheckInDate(e.target.value)}
             onFocus={() => setActiveSegment('when')}
-            className="w-full bg-transparent text-[14px] text-[#222222] placeholder-[#6a6a6a] focus:outline-none cursor-pointer"
+            className="w-full min-h-[28px] mt-0.5 bg-transparent text-[14px] text-[#222222] placeholder-[#6a6a6a] focus:outline-none cursor-pointer"
           />
         </div>
 
-        {/* Vertical Divider */}
-        <div className="w-[1px] h-8 bg-[#ebebeb]" />
+        {/* Vertical Divider (desktop/tablet) */}
+        <div className="hidden md:block w-[1px] h-[32px] bg-[#ebebeb] shrink-0" />
 
         {/* Field 3: Personas */}
         <div
           onClick={() => setActiveSegment('who')}
-          className={`flex-1 px-5 py-2 rounded-full cursor-pointer transition-colors relative ${
+          className={`flex-1 min-w-0 px-3.5 md:px-5 py-2.5 md:py-2 rounded-2xl md:rounded-full cursor-pointer transition-colors relative ${
             activeSegment === 'who' ? 'bg-white shadow-sm' : 'hover:bg-[#f7f7f7]'
           }`}
         >
-          <div className="text-[12px] font-bold text-[#222222] uppercase tracking-wider flex items-center gap-1.5">
-            <Users className="w-3.5 h-3.5 text-[#ff385c]" />
+          <div className="text-[11px] md:text-[12px] font-bold text-[#222222] uppercase tracking-wider flex items-center gap-1.5">
+            <Users className="w-3.5 h-3.5 text-[#ff385c] shrink-0" />
             Personas
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 mt-0.5">
             <span className="text-[14px] text-[#222222]">{getGuestLabel()}</span>
-            <div className="flex items-center gap-1 ml-auto">
+            <div className="flex items-center gap-1.5 ml-auto">
               <button
                 type="button"
                 onClick={(e) => {
                   e.stopPropagation();
                   setGuestCount(Math.max(1, guestCount - 1));
                 }}
-                className="w-6 h-6 rounded-full border border-[#ebebeb] flex items-center justify-center text-xs hover:border-[#222222] cursor-pointer"
+                aria-label="Restar persona"
+                className="w-[34px] h-[34px] md:w-7 md:h-7 rounded-full border border-[#dddddd] flex items-center justify-center text-sm md:text-xs font-semibold hover:border-[#222222] cursor-pointer"
               >
                 -
               </button>
@@ -171,7 +173,8 @@ export const SearchBar: React.FC<SearchBarProps> = ({
                   e.stopPropagation();
                   setGuestCount(guestCount + 1);
                 }}
-                className="w-6 h-6 rounded-full border border-[#ebebeb] flex items-center justify-center text-xs hover:border-[#222222] cursor-pointer"
+                aria-label="Sumar persona"
+                className="w-[34px] h-[34px] md:w-7 md:h-7 rounded-full border border-[#dddddd] flex items-center justify-center text-sm md:text-xs font-semibold hover:border-[#222222] cursor-pointer"
               >
                 +
               </button>
@@ -179,29 +182,35 @@ export const SearchBar: React.FC<SearchBarProps> = ({
           </div>
         </div>
 
-        {/* Clear button if active filters */}
-        {hasFilters && (
-          <button
-            onClick={handleClear}
-            title="Limpiar filtros"
-            className="w-9 h-9 rounded-full flex items-center justify-center text-[#6a6a6a] hover:text-[#222222] hover:bg-[#f7f7f7] mr-1 cursor-pointer"
-          >
-            <X className="w-4 h-4" />
-          </button>
-        )}
+        {/* Action Buttons Row (stacked on mobile with 44px height; circular on desktop md+) */}
+        <div className="flex items-center gap-2 pt-2.5 md:pt-0 md:ml-3 shrink-0">
+          {hasFilters && (
+            <button
+              type="button"
+              onClick={handleClear}
+              title="Limpiar filtros"
+              className="min-h-[44px] md:min-h-0 px-3.5 md:px-0 md:w-9 md:h-9 rounded-xl md:rounded-full border border-[#ebebeb] md:border-transparent flex items-center justify-center gap-1.5 text-xs font-semibold text-[#6a6a6a] hover:text-[#222222] hover:bg-[#f7f7f7] cursor-pointer shrink-0"
+            >
+              <X className="w-[16px] h-[16px]" />
+              <span className="md:hidden">Limpiar</span>
+            </button>
+          )}
 
-        {/* Circular Submit Button in Rausch (44px x 44px with clear ml-4 separation) */}
-        <button
-          onClick={onSearch}
-          className="w-11 h-11 min-w-[44px] min-h-[44px] ml-4 rounded-full bg-[#ff385c] hover:bg-[#e00b41] text-white flex items-center justify-center transition-all shrink-0 cursor-pointer shadow-sm hover:scale-105 active:scale-95"
-          title="Buscar"
-        >
-          <Search className="w-5 h-5 text-white" />
-        </button>
+          {/* Submit Button in Rausch (full width 44px+ on mobile, 44x44 circle on md+) */}
+          <button
+            type="button"
+            onClick={onSearch}
+            className="flex-1 md:flex-none min-h-[44px] md:w-11 md:h-11 md:min-w-[44px] px-5 md:px-0 rounded-xl md:rounded-full bg-[#ff385c] hover:bg-[#e00b41] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-all shrink-0 cursor-pointer shadow-sm hover:scale-[1.01] md:hover:scale-105 active:scale-95"
+            title="Buscar"
+          >
+            <Search className="w-[18px] h-[18px] md:w-5 md:h-5 text-white shrink-0" />
+            <span className="md:hidden">Buscar</span>
+          </button>
+        </div>
       </div>
 
-      {/* Suggested destinations chips with toggle behavior */}
-      <div className="flex items-center gap-2 mt-3 overflow-x-auto max-w-[860px] w-full text-xs text-[#6a6a6a]">
+      {/* Suggested destinations chips with smooth horizontal scroll */}
+      <div className="flex items-center gap-2 mt-3 overflow-x-auto no-scrollbar max-w-[860px] w-full text-xs text-[#6a6a6a] pb-1">
         <span className="font-semibold text-[#222222] shrink-0">Destinos sugeridos:</span>
         {['San Miguel de Tucumán', 'Tafí del Valle', 'Yerba Buena', 'Famaillá', 'Amaicha del Valle'].map(
           (dest) => {
@@ -218,7 +227,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
                   }
                   onSearch();
                 }}
-                className={`px-3 py-1 rounded-full border transition-all shrink-0 cursor-pointer ${
+                className={`px-3 py-1.5 min-h-[34px] rounded-full border transition-all shrink-0 cursor-pointer ${
                   isSelected
                     ? 'bg-[#222222] text-white border-[#222222]'
                     : 'bg-white border-[#ebebeb] hover:border-[#c1c1c1] text-[#222222]'

@@ -279,7 +279,7 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#f7f7f7]">
+    <div className="min-h-screen w-full max-w-full overflow-x-clip flex flex-col bg-[#f7f7f7]">
       {/* Top Navbar */}
       <Navbar
         activeView={activeView}
@@ -288,7 +288,7 @@ export const App: React.FC = () => {
       />
 
       {/* Main Content Area */}
-      <main className="flex-1">
+      <main className="flex-1 w-full min-w-0">
         {activeView === 'reservas' ? (
           <MyBookingsView onExploreCatalog={() => setActiveView('alojamientos')} />
         ) : activeView === 'consultas' ? (
@@ -324,17 +324,17 @@ export const App: React.FC = () => {
             />
 
             {/* Catalog Grid View */}
-            <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-6">
+            <div className="max-w-[1440px] mx-auto px-[16px] sm:px-[28px] lg:px-[40px] py-6">
               {/* Error Alert */}
               {fetchError && (
-                <div className="mb-8 p-4 bg-red-50 border border-red-200 rounded-2xl flex items-center justify-between text-xs text-red-700">
+                <div className="mb-8 p-[16px] bg-red-50 border border-red-200 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-red-700">
                   <div className="flex items-center gap-2">
                     <AlertCircle className="w-5 h-5 text-[#ff385c] shrink-0" />
                     <span>{fetchError}</span>
                   </div>
                   <button
                     onClick={fetchData}
-                    className="px-3 py-1 bg-[#ff385c] text-white rounded-lg font-semibold hover:bg-[#e00b41] flex items-center gap-1 cursor-pointer"
+                    className="w-full sm:w-auto min-h-[44px] sm:min-h-[38px] px-[16px] py-2 bg-[#ff385c] text-white rounded-xl font-semibold hover:bg-[#e00b41] flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
                   >
                     <RefreshCw className="w-3.5 h-3.5" /> Reintentar
                   </button>
@@ -343,7 +343,7 @@ export const App: React.FC = () => {
 
               {/* Loading Skeleton */}
               {isLoading ? (
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
                   {Array.from({ length: 8 }).map((_, i) => (
                     <div key={i} className="flex flex-col animate-pulse">
                       <div className="aspect-square bg-[#ebebeb] rounded-[12px] mb-3" />
@@ -365,7 +365,7 @@ export const App: React.FC = () => {
                     </p>
                   </div>
                 ) : (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-10">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-8 sm:gap-y-10">
                     {alojamientos.map((aloj) => (
                       <ListingCard
                         key={aloj.id_alojamiento}
@@ -388,7 +388,7 @@ export const App: React.FC = () => {
                     </p>
                   </div>
                 ) : (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-10">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-8 sm:gap-y-10">
                     {restaurantes.map((resto) => (
                       <ListingCard
                         key={resto.id_resto}
@@ -411,7 +411,7 @@ export const App: React.FC = () => {
                     </p>
                   </div>
                 ) : (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-10">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-8 sm:gap-y-10">
                     {lugares.map((lugar) => (
                       <ListingCard
                         key={lugar.id_lugar_turistico}
@@ -434,7 +434,7 @@ export const App: React.FC = () => {
                     </p>
                   </div>
                 ) : (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-10">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-8 sm:gap-y-10">
                     {circuitos.map((circ) => (
                       <ListingCard
                         key={circ.id_circuito}
@@ -456,7 +456,7 @@ export const App: React.FC = () => {
                   </p>
                 </div>
               ) : (
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-10">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-8 sm:gap-y-10">
                   {eventos.map((ev) => (
                     <ListingCard
                       key={ev.id_evento}
